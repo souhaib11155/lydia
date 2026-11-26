@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21172d">
+<title>For Lydia ♡ — 13 little letters</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--night:#21172d;--plum:#38253f;--rose:#e9b8ce;--pink:#f5dce8;--cream:#fff8f3;--muted:#c9afc8;--gold:#e7c99b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 20% 10%,#58394f 0,transparent 35%),radial-gradient(ellipse at 85% 35%,#3b2a54 0,transparent 35%),linear-gradient(145deg,#17111f,#2b1b35 55%,#191421);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");z-index:1}
+#sky,.float-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff2fa;box-shadow:0 0 9px 2px #f7cde8;animation:twinkle var(--t) ease-in-out infinite alternate;opacity:.55}
+@keyframes twinkle{to{opacity:1;transform:scale(1.9)}}
+.moon{position:fixed;top:8%;right:9%;width:95px;height:95px;border-radius:50%;background:linear-gradient(135deg,#fff3dc,#d9b8ce);box-shadow:0 0 45px #edc8df77,0 0 110px #e8b9db33;opacity:.82;z-index:0}
+.moon:after{content:"";position:absolute;top:-10px;left:25px;width:90px;height:90px;border-radius:50%;background:#24182f}
+.wrap{position:relative;z-index:2;width:min(1100px,92%);margin:auto}
+header{text-align:center;padding:90px 18px 48px;min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;color:var(--gold);font-weight:700}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
+h1{font-size:clamp(3.6rem,10vw,7.7rem);line-height:.83;font-weight:500;margin:22px 0 18px;color:#ffe8f2;text-shadow:0 0 35px #f1b8d355;animation:titleIn 1.2s both}
+h1 span{display:block;font-style:italic;color:#e9b8ce;font-size:.72em;margin-top:12px}
+@keyframes titleIn{from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.subtitle{max-width:580px;color:#e4d0df;line-height:1.8;font-size:1rem;margin:15px auto 26px}
+.late-stamp{border:1px solid #e9b8ce88;border-radius:999px;padding:10px 17px;color:#f4d9e7;font-size:.75rem;letter-spacing:.08em;transform:rotate(-3deg);box-shadow:0 0 25px #e9b8ce22}
+.scroll-hint{margin-top:65px;color:#c8adc7;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.scroll-hint b{display:block;font-size:1.4rem;margin-top:8px;color:#f1c9dc}
+.intro{text-align:center;padding:12px 0 30px}
+.intro h2{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:500;margin:0 0 8px;color:#f5dce8}
+.intro p{color:var(--muted);line-height:1.7;margin:0 auto;max-width:620px}
+.progress-wrap{max-width:520px;margin:25px auto 45px;text-align:center}
+.progress-label{display:flex;justify-content:space-between;font-size:.72rem;color:#d5bed2;margin-bottom:9px}
+.progress{height:5px;background:#ffffff1c;border-radius:9px;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98caf,#f5dce8,#e7c99b);border-radius:9px;transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding-bottom:90px}
+.envelope{position:relative;min-height:190px;border:1px solid #f2d4e52e;border-radius:18px;padding:22px 17px;background:linear-gradient(145deg,#ffffff12,#ffffff05);backdrop-filter:blur(12px);color:var(--cream);text-align:left;cursor:pointer;overflow:hidden;transition:transform .35s,border-color .35s,background .35s,box-shadow .35s;isolation:isolate}
+.envelope:before{content:"";position:absolute;inset:auto -20px -55px auto;width:140px;height:140px;border-radius:50%;background:#e9b8ce16;z-index:-1;transition:transform .5s}
+.envelope:hover{transform:translateY(-8px) rotate(-1deg);border-color:#e9b8ceaa;background:linear-gradient(145deg,#ffffff20,#ffffff09);box-shadow:0 18px 45px #08040d55}
+.envelope:hover:before{transform:scale(1.6)}
+.envelope:focus-visible,.close:focus-visible,.open-btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.envelope .num{font-size:.65rem;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.envelope .month{font-family:'Cormorant Garamond',serif;font-size:2rem;margin:11px 0 3px;color:#ffe7f1}
+.envelope .tease{font-size:.77rem;line-height:1.55;color:#d5c1d3;max-width:210px}
+.seal{position:absolute;right:17px;bottom:17px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e9b8ce,#a66f91);color:#38253f;font-size:1.05rem;box-shadow:0 4px 18px #0003}
+.envelope.birthday{grid-column:span 3;min-height:165px;background:linear-gradient(110deg,#75465e88,#4b365d99);border-color:#e7c99b77}
+.envelope.birthday .month{font-size:2.5rem;color:#fff0d7}
+.envelope.birthday .num{color:#f0d6a9}
+.envelope.locked{opacity:.62;cursor:not-allowed;filter:saturate(.65)}
+.envelope.locked:hover{transform:none;box-shadow:none}
+.lock-note{display:block;color:#e6c9d9;font-size:.68rem;margin-top:8px}
+footer{text-align:center;padding:0 15px 55px;color:#bca8bd;font-size:.75rem;line-height:1.8}
+footer .heart{color:#e9b8ce}
+.modal{position:fixed;inset:0;z-index:10;background:#100b17df;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal.show{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.letter{position:relative;width:min(720px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#fffaf5,#f4e4e9);color:#463348;border-radius:19px;padding:clamp(25px,6vw,55px);box-shadow:0 30px 100px #0009;animation:letterIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes letterIn{from{transform:translateY(35px) scale(.94) rotate(1deg);opacity:0}to{transform:none;opacity:1}}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #c99eb7;border-radius:12px;pointer-events:none;opacity:.6}
+.letter-top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#9b6684;font-size:.67rem;letter-spacing:.18em;text-transform:uppercase}
+.letter h2{position:relative;font-size:clamp(2.5rem,7vw,4.1rem);font-weight:500;line-height:.95;color:#68435e;margin:24px 0 20px}
+.letter-body{position:relative;font-family:'Cormorant Garamond',serif;font-size:1.24rem;line-height:1.65;white-space:pre-line;color:#4e3b4b}
+.letter-body p{margin:0 0 16px}
+.letter-sign{position:relative;margin-top:28px;padding-top:18px;border-top:1px solid #d9bdcd;color:#926783;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic}
+.close{position:sticky;float:right;top:0;border:0;background:#6c4963;color:#fff;border-radius:50%;width:38px;height:38px;font-size:1.2rem;cursor:pointer;z-index:3}
+.confetti{position:fixed;z-index:20;top:-20px;pointer-events:none;font-size:18px;animation:fall var(--fall) linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#f6e5ed;color:#49334a;border-radius:999px;padding:11px 18px;font-size:.8rem;z-index:30;transition:.3s;box-shadow:0 8px 30px #0005}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.envelope.birthday{grid-column:span 2}.moon{width:65px;height:65px;right:6%;top:4%}.moon:after{width:62px;height:62px;left:19px;top:-7px}}
+@media(max-width:480px){header{min-height:84vh;padding-top:70px}.grid{gap:10px}.envelope{padding:16px 13px;min-height:175px}.envelope .month{font-size:1.65rem}.envelope .tease{font-size:.7rem}.seal{width:31px;height:31px;right:12px;bottom:12px}.letter-body{font-size:1.13rem}}
+</style>
+</head>
+<body>
+<div id="sky"></div><div class="moon"></div>
+<header class="wrap">
+  <div class="eyebrow">a little something, eventually</div>
+  <h1>Dear Lydia<span>♡</span></h1>
+  <p class="subtitle">A birthday gift that is fashionably late, as tradition demands. Thirteen little letters, twelve months of unsolicited advice, and one very important birthday announcement.</p>
+  <div class="late-stamp">OFFICIALLY LATE · UNOFFICIALLY ICONIC</div>
+  <div class="scroll-hint">your letters are waiting<b>↓</b></div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="eyebrow">the lydia collection</div>
+    <h2>13 little envelopes</h2>
+    <p>One birthday letter, then one for every month. Open them slowly, read them dramatically, and please follow at least some of the advice. Especially the weather-related advice.</p>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>LETTERS OPENED</span><span id="count">0 / 13</span></div>
+      <div class="progress"><i id="bar"></i></div>
+    </div>
+  </section>
+  <section class="grid" id="letters" aria-label="Lydia's letters"></section>
+</main>
+<footer class="wrap">
+  Made with an unreasonable amount of affection, questionable poetry, and excellent delay management.<br>
+  <span class="heart">♥</span> Your favourite late gift supplier
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <article class="letter">
+    <button class="close" id="close" aria-label="Close letter">×</button>
+    <div class="letter-top"><span id="letterKicker">A LETTER FOR YOU</span><span>♡</span></div>
+    <h2 id="letterTitle"></h2>
+    <div class="letter-body" id="letterBody"></div>
+    <div class="letter-sign" id="letterSign"></div>
+  </article>
+</div>
+<div class="toast" id="toast">A letter has been added to your memories ♡</div>
+
+<script>
+const letters = [
+{
+id:'birthday',num:'SPECIAL LETTER',month:'The Birthday Letter',tease:'The actual birthday message. Yes, it is late. Obviously.',title:'Happy birthday, Lydia. Finally.',kicker:'THE MOST IMPORTANT LETTER',
+body:`Dear Lydia,
+
+HAPPY BIRTHDAYYYYY! ♡
+
+Before you say anything, yes, I am aware that this gift is late. In fact, I would like to argue that it is not late at all. It is simply arriving according to our long-standing friendship tradition. Some people exchange gifts on time; we exchange them when the universe, our schedules, and our questionable time management finally agree. It has been two years, so at this point it is practically a cultural practice. I don't make the rules.
+
+But jokes aside, I really hope your birthday was lovely. I hope you felt celebrated, appreciated, and reminded of how much happiness you deserve. I hope this new year of your life brings you the kind of days that make you stop for a second and think, "I wish this moment could last a little longer." I hope you meet good people, discover new things, laugh until you can't breathe, and collect memories that will still make you smile years from now.
+
+I hope you keep being exactly the kind of person you are: pretty, funny, wonderfully unpredictable, and capable of making an ordinary conversation turn into a whole event. You have a way of making memories out of the smallest things. Sometimes it's a random conversation, sometimes it's a FaceTime study session that was supposed to save our BAC and somehow became its own entertainment programme, and sometimes it's just remembering Bo3acha and laughing all over again. Honestly, our archives deserve a museum.
+
+And of course, I cannot forget our shared love for TVD. May your year contain the good kind of supernatural drama: excellent plot twists, beautiful fictional people, and absolutely no actual vampires appearing in your neighbourhood. We have enough problems without having to investigate Mystic Falls.
+
+I made you this little website because I wanted to give you something that doesn't end when the birthday candles are blown out. There are twelve more letters waiting for you, one for every month, each with its own tiny reminder to take care of yourself, enjoy the little things, and occasionally question my writing choices.
+
+So here's to you, Lydia. To another year of growing, glowing, laughing, learning, and being a little bit ridiculous. I hope life is gentle with you when it can be, exciting when you need it to be, and full of people who make you feel appreciated.
+
+And please remember: you are allowed to have bad days, change your mind, rest, start over, and take your time. You don't have to turn every year into a masterpiece. Just live it. The beautiful parts will find you along the way.
+
+Happy birthday, you lovely human. I'm genuinely glad our paths crossed, and I hope we have many more memories to add to the already suspiciously large collection.
+
+P.S. This is your official notice that I will continue being late with gifts until further notice. Please direct all complaints to the department of tradition.`,
+sign:'With lots of love, laughter, and absolutely no punctuality ♡'
+},
+{
+id:'november',num:'LETTER 01',month:'November',tease:'Cold weather, warm clothes, and a very important public announcement.',title:'November, the month of questionable decisions.',
+kicker:'LETTER 01 · NOVEMBER',
+body:`Dear Lydia,
+
+Well, look who's here. November. The month when the weather starts acting like it has personal problems with everyone, the sun disappears before you can properly appreciate it, and suddenly leaving your bed requires the courage of a thousand warriors.
+
+First of all, I would like to issue an official announcement: PLEASE WEAR WARM CLOTHES. I know you're pretty. I know the world must see you. But I promise you that walking around freezing just to maintain your aesthetic is not a personality trait. Put on a jacket. Wear a scarf. Protect the masterpiece. Beauty is wonderful, but hypothermia is a terrible accessory.
+
+Secondly, I hope November treats you gently. I hope you find little reasons to laugh on days when nothing particularly interesting happens. I hope your favourite songs sound a little more magical, your drinks stay warm, and you never run out of things to look forward to. May the cold outside never make its way into your heart, and may your blankets always be exactly where you need them.
+
+And if life gets a little dramatic this month, remember that we've watched enough TVD to know that drama is practically a supernatural requirement. Although, unlike Mystic Falls, I would prefer if your November involved absolutely zero vampires, mysterious disappearances, or people coming back from the dead. We are aiming for a peaceful season, please.
+
+Also, somewhere in the historical archives of our friendship lies the legendary Bo3acha. A man whose contribution to our entertainment deserves recognition, possibly a documentary, and certainly a Wikipedia page. Some people leave behind monuments; others leave behind stories that two friends will randomly remember and laugh about for no reason. A legacy is a legacy.
+
+I hope you know how lovely you are, Lydia. Not just in the obvious way, although honestly, that's getting a little ridiculous at this point. I mean the way you make ordinary moments memorable, the way a simple conversation can turn into something worth remembering, and how some of my favourite memories are just us being stupid together.
+
+So here's your November mission: stay warm, eat something delicious, laugh until your stomach hurts, and don't let the world convince you that you have to have everything figured out. Take your time. Enjoy the small things. Be kind to yourself.
+
+You're doing fine, pretty human. Now go find that jacket. This is not a suggestion.`,
+sign:'With seasonal concern and questionable wisdom ♡'
+},
+{
+id:'december',num:'LETTER 02',month:'December',tease:'The final episode of the year. Please enjoy the dramatic soundtrack.',title:'December, the final episode.',
+kicker:'LETTER 02 · DECEMBER',
+body:`Dear Lydia,
+
+Congratulations! You've made it to December. Another year has passed, and somehow we're still here, still functioning (debatable), and still making memories that would probably require a very long explanation to anyone outside our little world.
+
+December is a strange little month. Everything feels like a final scene in a movie. The nights get colder, the streets become prettier, and suddenly everyone starts acting like they've learned something profound from the previous eleven months. People make lists, set goals, promise to become entirely new human beings, and then January arrives and reminds them that they are, in fact, still themselves.
+
+So, naturally, I have some instructions for you.
+
+First: wear warm clothes. Yes, again. This is becoming a recurring theme, but apparently someone has to be responsible around here, and I have unfortunately volunteered. Please don't underestimate the cold. You can be mysterious and elegant while wearing a coat. Even the most iconic TVD characters probably owned a jacket. Probably.
+
+Second: don't spend the entire month worrying about what you haven't accomplished. You are not a machine, and life isn't a school assignment with a deadline. Give yourself some credit. Even the smallest steps count. Sometimes getting through a difficult week is an achievement; sometimes choosing to rest is the smartest thing you can do.
+
+Third: watch something you love, listen to your favourite music, and please don't start another TVD rewatch expecting the characters to suddenly make better decisions. We've been through this. They won't. At this point, we should be receiving academic credit for our patience.
+
+I hope December brings you beautiful moments, unexpected happiness, good food, and enough peace to make you forget about all the nonsense the year threw at you. I hope you get to spend time with people who make you feel comfortable being yourself, and I hope you remember that you deserve kindness even when you don't feel particularly productive or cheerful.
+
+And if you ever feel like you're not doing enough, remember that you made it through another year. You learned things, changed in ways you might not even notice yet, and collected experiences that will become stories one day. That's already something worth celebrating.
+
+Now go enjoy your December, you beautiful little menace. May your blankets be soft, your plans be fun, and your new-year resolutions be realistic enough to survive until February.`,
+sign:'With love and a suspicious amount of dramatic narration ♡'
+},
+{
+id:'january',num:'LETTER 03',month:'January',tease:'New year, same you. Please do not attempt to become a vampire.',title:'January, a fresh page and a warm coat.',
+kicker:'LETTER 03 · JANUARY',
+body:`Dear Lydia,
+
+Happy January! A new year has arrived, carrying twelve fresh months, an unreasonable number of expectations, and the annual illusion that changing the calendar will magically make everyone organised.
+
+I would like to begin with the most important advice of this letter: WEAR WARM CLOTHES. Properly warm clothes. Not a tiny jacket that looks beautiful in a photo but provides the same protection as a decorative napkin. A coat, a scarf, warm socks, and perhaps the emotional support of a hot drink. January is not the month to challenge the weather. The weather has no sense of humour.
+
+Now, about this new year. I hope you enter it without putting too much pressure on yourself. You don't need to become a completely different person overnight. You don't need a perfect plan, a perfect routine, or a dramatic transformation montage. You can simply keep becoming yourself, one ordinary day at a time. There is something lovely about that.
+
+May this month bring you small beginnings that turn into wonderful things. May you find a new song that becomes your entire personality for three weeks. May you discover something that makes you excited to wake up. May your days contain more laughter than stress, and may your problems be as fictional as the Salvatore brothers.
+
+Speaking of TVD, please remember that a mysterious stranger with pretty eyes is not automatically trustworthy. We have watched enough episodes to know better. Be wise. Be suspicious. Ask questions. And if anyone says they're a 160-year-old vampire, perhaps do not invite them inside.
+
+I hope you give yourself permission to start slowly. If you want to study, study. If you want to rest, rest. If you want to spend an afternoon doing absolutely nothing, do it without writing a formal apology to productivity. You're a human being, not a group project.
+
+So here's your January assignment: keep warm, drink water, eat properly, laugh often, and make at least one memory that you will randomly remember later and smile about.
+
+May this year be kind to you, Lydia. And if it isn't, we'll write a strongly worded complaint to the universe.`,
+sign:'Your January weather correspondent ♡'
+},
+{
+id:'february',num:'LETTER 04',month:'February',tease:'A monthly report from the department of love and pretty people.',title:'February and its suspicious amount of romance.',
+kicker:'LETTER 04 · FEBRUARY',
+body:`Dear Lydia,
+
+Ah, February. The month of roses, chocolates, heart-shaped decorations, dramatic playlists, and people suddenly remembering that affection exists. The shops turn pink, the internet becomes unbearably romantic, and every second person starts behaving as though they are starring in a love story.
+
+So I thought it was the perfect time to remind you of something: you are pretty. This is not breaking news, but I believe important information should be repeated. Consider this your monthly beauty announcement. The committee has reviewed the evidence and reached a unanimous decision. No further questions will be accepted.
+
+But beyond being pretty, I hope you know that you deserve the kind of love and care that doesn't make you guess where you stand. You deserve people who listen when you speak, who celebrate your little victories, who respect your boundaries, and who make you feel comfortable being completely yourself. Never settle for less just because someone has nice hair or looks like they belong in a supernatural teen drama.
+
+And please, do something nice for yourself this month. Buy yourself a little treat, watch an episode of something you love, take a walk, or spend an evening doing absolutely nothing. Romance does not have to arrive with a grand gesture and a soundtrack. Sometimes it is a warm drink, a good conversation, or finally getting enough sleep.
+
+If February gets too cheesy, remember that we can always return to our usual programming: making jokes, remembering Bo3acha, and discussing fictional vampires with the seriousness of a university research team. Some traditions are sacred.
+
+I hope this month gives you reasons to smile that have nothing to do with a date on the calendar. I hope you feel appreciated in ways both big and small. And I hope you never forget that being yourself is already more than enough.
+
+Happy February, pretty human. May your roses last, your chocolate be excellent, and your standards remain higher than the expectations of a TVD fan watching season eight.`,
+sign:'From the department of unsolicited compliments ♡'
+},
+{
+id:'march',num:'LETTER 05',month:'March',tease:'A springtime report from the Bo3acha historical archives.',title:'March, flowers and the Bo3acha archives.',
+kicker:'LETTER 05 · MARCH',
+body:`Dear Lydia,
+
+March has arrived, and with it comes the beginning of spring. The flowers are waking up, the days are slowly getting brighter, and nature is reminding everyone that even after a long, cold season, things can begin again.
+
+I thought we should celebrate this by opening the official Bo3acha historical archives. Yes, the archives. A collection of memories so important that future generations may need a guided tour. Somewhere in the distant future, two historians will discover our conversations and ask, "Who was Bo3acha, and why did these two find this so funny?" We may never be able to provide a satisfying academic explanation. Some things are beyond science.
+
+Anyway, your March instructions are simple. Go outside when the weather is nice. Notice the flowers. Let the sunlight find you. Wear something comfortable, take care of yourself, and don't forget that you are allowed to enjoy a day without turning it into a productivity competition.
+
+Spring is a lovely reminder that growth can be quiet. Not everything changes with a dramatic announcement. Sometimes you become a little braver, a little calmer, or a little more certain of what you want without even noticing it happening. Give yourself room for that.
+
+I hope this month brings you fresh ideas, good conversations, funny accidents, and moments that make you feel lucky to be here. I hope you laugh at something so stupid that you have to explain it to absolutely nobody because they simply wouldn't understand.
+
+And if you ever feel like life is getting too serious, remember that there are people in this world who studied for the BAC over FaceTime and still managed to create an entire comedy archive. We have evidence that joy can exist even during academic suffering.
+
+So go bloom, Lydia. At your own pace, in your own way. And please don't let the flowers outshine you too much. They have a reputation to maintain.`,
+sign:'Filed under: friendship, springtime, and historical nonsense ♡'
+},
+{
+id:'april',num:'LETTER 06',month:'April',tease:'Rainy-day poetry, soft afternoons, and absolutely no rushing.',title:'April, a little rain never hurt a poem.',
+kicker:'LETTER 06 · APRIL',
+body:`Dear Lydia,
+
+April is here, bringing unpredictable weather and the sort of rain that makes everyone suddenly feel like the main character in a sad music video. One minute the sky is bright, the next minute it looks like it has remembered every embarrassing thing it has ever done.
+
+So, first things first: take an umbrella. I know, I know. It is not the most exciting accessory. It will not make you look like a mysterious TVD character walking dramatically through Mystic Falls. But it will keep you dry, and I consider that a very respectable achievement.
+
+I hope you find a little beauty in this month. There is something special about rainy afternoons, the sound of drops against a window, a comfortable room, and a song that somehow understands your entire life. Let yourself enjoy those little cinematic moments. You don't need a camera crew or a dramatic plot twist. A peaceful afternoon is enough.
+
+And when the rain stops, I hope you step outside and notice how everything looks a little brighter. The streets, the trees, the sky. Sometimes the world just needs a moment to wash the dust away. People do too. Give yourself that kind of fresh start whenever you need one.
+
+This month, I am assigning you three tasks: drink enough water, get some proper rest, and laugh at least once at a memory that would make absolutely no sense to anyone else. If you need a suggestion, the Bo3acha archives remain open for public consultation.
+
+I also hope you remember that you don't have to be cheerful every second. Some days are quiet. Some days are messy. Some days you simply want to exist under a blanket and ignore every notification. That's okay. You can be a beautiful person and still have a day where your only achievement is finding the charger.
+
+May April be gentle with you. May its rain bring flowers instead of inconvenience, and may every difficult afternoon eventually turn into a better evening.
+
+Stay lovely, stay curious, and please check the weather before leaving the house. I refuse to let April win.`,
+sign:'With an umbrella and a pocketful of metaphors ♡'
+},
+{
+id:'may',num:'LETTER 07',month:'May',tease:'A TVD appreciation notice. The supernatural department is open.',title:'May, the month of supernatural nonsense.',
+kicker:'LETTER 07 · MAY',
+body:`Dear Lydia,
+
+May has arrived, and I believe it is time for an important cultural review. We have spent enough time loving TVD that it deserves its own place in our friendship history. Some friendships are built on shared hobbies, some on shared memories, and some are built on watching fictional people make the worst possible decisions and then discussing those decisions as if we are personally responsible for the town of Mystic Falls.
+
+I hope May gives you the kind of excitement that makes ordinary days feel less ordinary. Find a new series, revisit an old favourite, listen to music that makes you feel like you're in the final scene of a film, or simply spend time with people who make you laugh. You deserve a life with a good soundtrack.
+
+A small reminder from your unofficial supernatural safety officer: fictional vampires are entertaining, but real-life red flags are not romantic. If someone brings unnecessary chaos into your life, you are allowed to close the door. Preferably before they start monologuing in the rain.
+
+I hope you keep discovering things that make you happy. I hope you remain curious, expressive, and unapologetically yourself. Never shrink your personality to make a room more comfortable for people who were never going to appreciate it anyway.
+
+And if you ever need a reminder that you are appreciated, consider this letter a tiny one. I am glad we got to share those FaceTime study sessions, the jokes, the random conversations, and all the little moments that became memories without asking permission first. Even the stressful parts of the BAC era have become stories we can look back on now.
+
+So, May's official checklist: enjoy the sunshine, take care of your mind, make time for your favourite things, and do not trust anyone who says they can finish TVD in one weekend without becoming emotionally invested.
+
+May the month be kind, the episodes be excellent, and your snacks never run out.`,
+sign:'Yours from the Mystic Falls fan club ♡'
+},
+{
+id:'june',num:'LETTER 08',month:'June',tease:'Summer is calling. Please answer with sunscreen and water.',title:'June, the beginning of summer freedom.',
+kicker:'LETTER 08 · JUNE',
+body:`Dear Lydia,
+
+June is here, which means summer is slowly opening its doors. The days are longer, the sun has decided to become everyone's personal spotlight, and the general atmosphere is beginning to whisper: "Maybe we should stop worrying for five minutes and enjoy being alive."
+
+I support this message.
+
+Your first instruction is to drink water. Not just one sip because you remembered this letter exists. Actual water. Keep a bottle nearby. The sun is lovely, but it is also very committed to its job, and we should not challenge it unnecessarily. Wear sunscreen, find some shade when you need it, and don't let the summer heat turn you into a dramatic Victorian poet fainting on a sofa.
+
+I hope June brings you days that feel wide open. I hope you get to do things just because they sound fun. Go somewhere new, take pictures of things you like, spend time with people who make you feel relaxed, and let yourself be a little spontaneous. Not every plan needs to be organised like a military operation.
+
+If you have a free afternoon, don't feel guilty about enjoying it. Rest is not wasted time. Happiness doesn't always need to be earned through exhaustion. Sometimes the best thing you can do is sit somewhere comfortable, listen to music, and let the day pass without asking it to prove its value.
+
+I hope this summer gives you stories worth telling. The funny kind, the unexpected kind, and the kind that become inside jokes later. Maybe one day we'll add another chapter to the archives, although I am not sure the world is ready for a second Bo3acha-level incident.
+
+So go enjoy June, Lydia. Be safe, be happy, be curious, and remember that the sun is not a personal enemy. Just a very intense acquaintance.
+
+And please, drink water. This letter will be checking.`,
+sign:'With sunshine, hydration, and affection ♡'
+},
+{
+id:'july',num:'LETTER 09',month:'July',tease:'A very serious summer investigation. The findings are mostly snacks.',title:'July, an investigation into having fun.',
+kicker:'LETTER 09 · JULY',
+body:`Dear Lydia,
+
+Welcome to July, the month when time becomes a strange concept. You wake up thinking it is Monday, blink twice, and suddenly it is Thursday. You make a plan to be productive, sit down for a moment, and somehow the afternoon disappears. Scientists remain confused. I have decided to call this phenomenon Summer.
+
+This month's official investigation has one objective: make sure you are enjoying yourself. Not in the exhausting, social-media-perfect way. In the real way. The way where you laugh at something ridiculous, eat something delicious, find a new favourite song, or spend an evening talking to someone until you forget to check the time.
+
+Please remember the summer essentials: drink water, use sunscreen, wear comfortable clothes, and don't stay in the sun for too long. I know you are capable of surviving dramatic plotlines, but heat exhaustion is not a TVD storyline we need to recreate.
+
+I hope you find a little adventure this month. It doesn't have to be a huge trip or an expensive plan. Sometimes adventure is trying a new place, walking down a street you've never noticed, or saying yes to a small opportunity that turns into a lovely memory.
+
+And if the days become repetitive, give yourself something to look forward to. A film night, a favourite meal, a call with a friend, or a new episode of a series. Tiny plans can make a big difference. Life is made of ordinary days, so we might as well decorate a few of them.
+
+I also want you to remember that you are allowed to change your mind. You can be excited about something and then decide it isn't for you. You can rest when you're tired. You can say no without writing a three-page explanation. You are not required to be available to the entire planet at all times.
+
+May July be generous with its good moments. May your camera roll fill with things that make you smile, and may your problems be small enough to solve after a snack.
+
+Investigation complete. Conclusion: Lydia should have a lovely summer.`,
+sign:'Signed, the department of summer affairs ♡'
+},
+{
+id:'august',num:'LETTER 10',month:'August',tease:'The official permission slip to slow down and do absolutely nothing.',title:'August, the art of doing nothing.',
+kicker:'LETTER 10 · AUGUST',
+body:`Dear Lydia,
+
+August has arrived, and I have a proposal: let's not make this month unnecessarily complicated. The year has already asked everyone to do approximately seventeen thousand things, and I believe August should be allowed to exist without a detailed performance review.
+
+This is your official permission slip to slow down.
+
+If you want to spend a morning sleeping a little longer, do it. If you want to rewatch something familiar, do it. If you want to sit around listening to the same song until it becomes part of your DNA, I will not judge you. We all have our traditions, and some are more questionable than others.
+
+Of course, please continue taking care of yourself. Drink water, eat proper meals, get some fresh air, and take breaks from screens when your eyes start filing complaints. Relaxation is lovely, but turning into a houseplant without sunlight is not the goal.
+
+I hope August gives you time to notice what you actually enjoy. Not what you think you should enjoy, not what everyone else is doing, but the little things that make you feel like yourself. Maybe it is music, films, conversations, reading, walking, or simply having a quiet hour where nobody expects anything from you.
+
+And remember, you don't have to make every summer day unforgettable. Some days are allowed to be ordinary. Some memories become precious only because they happened quietly, without any grand announcement. You might look back one day and realise that a completely normal afternoon was one of the nicest parts of the year.
+
+If boredom visits, entertain it responsibly. Perhaps start a new show, learn something random, or revisit the TVD universe and once again wonder why nobody in Mystic Falls knows how to communicate properly.
+
+I hope you're gentle with yourself this month. You deserve rest just as much as you deserve excitement. You deserve days that are full and days that are empty. Both can be beautiful.
+
+So here's to August: fewer unnecessary worries, more comfortable afternoons, and an unreasonable number of good snacks.`,
+sign:'With love from the Association of Doing Less ♡'
+},
+{
+id:'september',num:'LETTER 11',month:'September',tease:'Back to reality. We regret to inform you that reality has returned.',title:'September, reality has entered the chat.',
+kicker:'LETTER 11 · SEPTEMBER',
+body:`Dear Lydia,
+
+Well. September. The month that arrives like an unwanted email notification reminding everyone that responsibilities still exist. The relaxed summer atmosphere begins packing its bags, routines return, and suddenly people are expected to know what day it is and where they are supposed to be.
+
+I would like to formally apologise on behalf of September.
+
+If you're starting something new this month, I hope it goes well. If you're returning to something familiar, I hope it feels easier than you expect. And if you are still figuring things out, congratulations: you are a normal human being. There is no secret meeting where everyone else receives a complete instruction manual for life.
+
+Please don't compare your pace to someone else's. People have different circumstances, different energy, different opportunities, and different paths. You are not behind simply because your story doesn't look like theirs. Take things one step at a time, and remember to celebrate the small wins. They count too.
+
+I also want to remind you of our BAC FaceTime era. We had books, screens, lessons, and the noble ambition of studying properly. We also had the ability to turn a study session into a comedy show with absolutely no warning. Somehow, those calls are still some of the memories I think about fondly. It is funny how the stressful moments can become the stories that make us smile later.
+
+So, September's survival instructions: organise your things, take breaks, ask for help when you need it, and don't let one difficult day convince you that the entire month is doomed. A bad afternoon is just a bad afternoon. It is not a prophecy.
+
+I hope you meet kind people, learn interesting things, and find moments of calm between all the busy parts. I hope you keep making room for the things that make you happy, even when your schedule becomes full.
+
+And if everything becomes too serious, remember that somewhere in our shared history there is a teacher called Bo3acha who can probably restore the balance of the universe with one memory.
+
+You've got this, Lydia. One day at a time. And please don't forget to eat lunch.`,
+sign:'Your September survival consultant ♡'
+},
+{
+id:'october',num:'LETTER 12',month:'October',tease:'A little autumn magic, a little mystery, and one final note.',title:'October, the season of beautiful little mysteries.',
+kicker:'LETTER 12 · OCTOBER',
+body:`Dear Lydia,
+
+October has arrived, bringing cooler evenings, changing leaves, and the perfect atmosphere for pretending that we're characters in a mysterious series. The world gets a little quieter, the nights feel a little longer, and suddenly every walk looks like it should have a dramatic soundtrack.
+
+Naturally, I thought of TVD. October is practically begging for a rewatch: mysterious towns, old secrets, questionable decisions, and people who really should communicate more clearly. But let's keep the supernatural activity on the screen, please. We have enough real-life mysteries to solve without investigating suspicious noises at midnight.
+
+Your first October instruction is to enjoy the season. Take a walk, notice the colours, find a cosy place to sit, and make yourself something warm to drink. Wear a jacket when it gets cold. I know this is the twelfth time I have mentioned clothing, but I refuse to let you lose a fight against the weather.
+
+Your second instruction is to keep a little space for wonder. Try something new. Read something interesting. Listen to a song you've never heard before. Ask a question just because you're curious. The world is full of small things worth discovering, and you don't have to travel far to find them.
+
+And now, a slightly more serious moment. I hope you know that friendship is not measured only by how often people talk or how many plans they make. Sometimes it is in the memories that stay, the jokes that never get old, and the comfort of knowing that someone has been part of your story. I'm glad you are part of mine.
+
+I hope this month reminds you that you can be soft and strong at the same time. You can care deeply and still protect your peace. You can be uncertain and still move forward. You can have a day when everything feels confusing and still trust that things can become clearer.
+
+May October bring you beautiful evenings, funny conversations, good films, and the kind of happiness that arrives quietly and stays a little longer than expected.
+
+And if you ever hear a mysterious sound outside, do not investigate it like a TVD character. Lock the door, turn on a light, and use common sense. We have learned nothing if we ignore this advice.
+
+Stay lovely, Lydia. The world is strange enough already; keep being one of its nicer surprises.`,
+sign:'With autumn leaves and a little mystery ♡'
+}
+];
+
+const grid=document.getElementById('letters');
+const opened=new Set(JSON.parse(localStorage.getItem('lydiaOpenedLetters')||'[]'));
+function render(){
+  grid.innerHTML='';
+  letters.forEach((l,i)=>{
+    const b=document.createElement('button');
+    b.className='envelope'+(i===0?' birthday':'');
+    b.type='button';
+    b.innerHTML=`<span class="num">${l.num}</span><div class="month">${l.month}</div><div class="tease">${l.tease}</div><span class="seal">${opened.has(l.id)?'✓':'♡'}</span>`;
+    b.addEventListener('click',()=>openLetter(l));
+    grid.appendChild(b);
+  });
+  document.getElementById('count').textContent=`${opened.size} / 13`;
+  document.getElementById('bar').style.width=`${opened.size/13*100}%`;
+}
+function openLetter(l){
+  document.getElementById('letterKicker').textContent=l.kicker;
+  document.getElementById('letterTitle').textContent=l.title;
+  document.getElementById('letterBody').textContent=l.body;
+  document.getElementById('letterSign').textContent=l.sign;
+  document.getElementById('modal').classList.add('show');
+  document.body.style.overflow='hidden';
+  if(!opened.has(l.id)){
+    opened.add(l.id);
+    localStorage.setItem('lydiaOpenedLetters',JSON.stringify([...opened]));
+    render(); confetti();
+    const toast=document.getElementById('toast');toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),2200);
+  }
+}
+function closeLetter(){document.getElementById('modal').classList.remove('show');document.body.style.overflow=''}
+document.getElementById('close').addEventListener('click',closeLetter);
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeLetter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLetter()});
+function confetti(){
+  const symbols=['♡','✦','✿','❀','♥','✧'];
+  for(let i=0;i<24;i++){
+    const el=document.createElement('span');el.className='confetti';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+'vw';el.style.color=['#f4cadd','#e7c99b','#fff0f6','#c7a7d9'][Math.floor(Math.random()*4)];
+    el.style.setProperty('--fall',(3+Math.random()*3)+'s');el.style.animationDelay=(Math.random()*.7)+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),7000);
+  }
+}
+const sky=document.getElementById('sky');
+for(let i=0;i<75;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--t',(1.3+Math.random()*3)+'s');s.style.animationDelay=(Math.random()*3)+'s';sky.appendChild(s)}
+setInterval(()=>{
+ const el=document.createElement('span');el.className='confetti';el.textContent=['✦','♡','✧'][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+'vw';el.style.color='#e9b8ce';el.style.opacity='.55';el.style.setProperty('--fall',(7+Math.random()*5)+'s');document.body.appendChild(el);setTimeout(()=>el.remove(),13000);
+},1600);
+render();
+</script>
+</body>
+</html>
